@@ -1,0 +1,420 @@
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: #030305;
+    color: #ffffff;
+    overflow: hidden;
+    font-family: "Inter", sans-serif;
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 500px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   BACKGROUND IMAGE
+   ========================================================= */
+
+.background {
+    position: absolute;
+    inset: -2%;
+
+    z-index: -5;
+
+    background-image: url("background.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    transform: scale(1.02);
+
+    animation: slowZoom 18s ease-in-out infinite alternate;
+}
+
+
+/* =========================================================
+   SUBTLE MOVING STARS
+   ========================================================= */
+
+.stars {
+    position: absolute;
+    inset: 0;
+
+    z-index: -3;
+
+    pointer-events: none;
+
+    opacity: 0.45;
+
+    background-image:
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,.7) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 73% 17%, rgba(255,255,255,.55) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 83% 61%, rgba(255,255,255,.5) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 35% 74%, rgba(255,255,255,.35) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 57% 35%, rgba(255,255,255,.45) 0 1px, transparent 1.5px);
+
+    background-size:
+        420px 420px,
+        360px 360px,
+        500px 500px,
+        460px 460px,
+        600px 600px;
+
+    animation: starsMove 35s linear infinite;
+}
+
+
+/* =========================================================
+   DARK VIGNETTE
+   ========================================================= */
+
+.vignette {
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 25%,
+            rgba(0, 0, 0, 0.15) 55%,
+            rgba(0, 0, 0, 0.72) 100%
+        );
+}
+
+
+/* =========================================================
+   CENTER MESSAGE
+   ========================================================= */
+
+.message {
+    position: relative;
+
+    width: min(1100px, 90%);
+
+    text-align: center;
+
+    animation: fadeUp 1.8s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+h1 {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    font-family: "DM Serif Display", Georgia, serif;
+
+    font-weight: 400;
+
+    font-size: clamp(
+        2.8rem,
+        6.2vw,
+        6.7rem
+    );
+
+    line-height: 0.98;
+
+    letter-spacing: -0.035em;
+
+    text-shadow:
+        0 0 20px rgba(255,255,255,.08),
+        0 8px 35px rgba(0,0,0,.65);
+}
+
+h1 span {
+    display: block;
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.divider {
+    position: relative;
+
+    width: min(140px, 30vw);
+    height: 1px;
+
+    margin: 48px auto 0;
+
+    background: rgba(255,255,255,.18);
+}
+
+.divider span {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: #fff;
+
+    box-shadow:
+        0 0 8px rgba(255,255,255,.9),
+        0 0 22px rgba(255,210,150,.8);
+
+    animation: pulse 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: max(30px, env(safe-area-inset-bottom));
+
+    text-align: center;
+
+    padding: 0 20px;
+
+    font-size: 0.72rem;
+
+    font-weight: 400;
+
+    letter-spacing: 0.16em;
+
+    color: rgba(255,255,255,.62);
+
+    text-transform: none;
+
+    animation: fadeIn 2.5s ease both;
+}
+
+footer span {
+    text-shadow: 0 2px 12px rgba(0,0,0,.8);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes slowZoom {
+
+    from {
+        transform: scale(1.02);
+    }
+
+    to {
+        transform: scale(1.07);
+    }
+}
+
+
+@keyframes starsMove {
+
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-25px, -18px, 0);
+    }
+}
+
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: .55;
+        box-shadow:
+            0 0 6px rgba(255,255,255,.6),
+            0 0 16px rgba(255,210,150,.45);
+    }
+
+    50% {
+        opacity: 1;
+        box-shadow:
+            0 0 10px rgba(255,255,255,1),
+            0 0 28px rgba(255,210,150,.9);
+    }
+}
+
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .message {
+        width: 92%;
+    }
+
+    h1 {
+        font-size: clamp(
+            2.5rem,
+            8vw,
+            4.5rem
+        );
+
+        line-height: 1.02;
+    }
+
+    .divider {
+        margin-top: 38px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 100dvh;
+    }
+
+    .background {
+        background-position: center center;
+        transform: scale(1.05);
+
+        animation-duration: 24s;
+    }
+
+    .message {
+        width: 88%;
+    }
+
+    h1 {
+        font-size: clamp(
+            2.25rem,
+            10.5vw,
+            3.8rem
+        );
+
+        line-height: 1.04;
+
+        letter-spacing: -0.025em;
+
+        gap: 10px;
+    }
+
+    .divider {
+        width: 90px;
+        margin-top: 32px;
+    }
+
+    footer {
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        bottom: max(25px, env(safe-area-inset-bottom));
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    h1 {
+        font-size: 2.05rem;
+    }
+
+    .divider {
+        margin-top: 28px;
+    }
+
+    footer {
+        font-size: 0.58rem;
+    }
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .background,
+    .stars,
+    .divider span,
+    .message,
+    footer {
+        animation: none;
+    }
+}
